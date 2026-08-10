@@ -1028,6 +1028,7 @@ function Chat() {
   const imageInputRef = useRef(null);
   const fileInputRef = useRef(null);
   const mobileToolsRef = useRef(null);
+  const stickerPickerRef = useRef(null);
   const recordingStreamRef = useRef(null);
   const recordingCancelledRef = useRef(false);
   const audioChunksRef = useRef([]);
@@ -1140,6 +1141,33 @@ function Chat() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [showMobileTools]);
+
+  useEffect(() => {
+    if (!showStickerPicker) return undefined;
+
+    const handleClickOutside = (event) => {
+      if (
+        stickerPickerRef.current &&
+        !stickerPickerRef.current.contains(event.target)
+      ) {
+        setShowStickerPicker(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowStickerPicker(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showStickerPicker]);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
@@ -2061,30 +2089,9 @@ function Chat() {
   };
 
   const handleSendSticker = (stickerId) => {
-    if (!workspaceId) {
-      setError("Please select a workspace before sending.");
-      return;
-    }
-
-    if (!socketRef.current?.connected) {
-      setError("Chat is reconnecting. Please try again in a moment.");
-      return;
-    }
-
+    const emoji = STICKER_MAP[stickerId] || "✨";
+    setDraft((prev) => prev + emoji);
     setShowStickerPicker(false);
-    setError("");
-
-    socketRef.current.emit(
-      "sendMessage",
-      { workspaceId, messageType: "sticker", stickerId },
-      (response) => {
-        if (!response?.success) {
-          setError(response?.message || "Failed to send sticker.");
-          return;
-        }
-        appendMessage(response.message);
-      },
-    );
   };
 
   const handleAttachFile = async (e) => {
@@ -3422,14 +3429,17 @@ function Chat() {
             className="relative border-t border-slate-200 bg-slate-50/80 p-3 dark:border-slate-800/70 dark:bg-slate-950/30 sm:p-4"
           >
             {showStickerPicker && (
-              <div className="absolute bottom-20 left-2 right-2 z-50 grid grid-cols-4 gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-800 dark:bg-slate-950 sm:left-6 sm:right-auto">
+              <div
+                ref={stickerPickerRef}
+                className="absolute bottom-full mb-3 left-2 right-2 z-50 grid grid-cols-4 sm:grid-cols-8 gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-800 dark:bg-slate-950 md:left-6 md:right-auto md:max-w-xs"
+              >
                 {Object.entries(STICKER_MAP).map(([id, emoji]) => (
                   <button
                     key={id}
                     type="button"
-                    title={`Send sticker ${id}`}
+                    title={`Insert ${emoji}`}
                     onClick={() => handleSendSticker(id)}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg text-2xl hover:bg-slate-100 transition active:scale-[0.92] dark:hover:bg-slate-800"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl text-xl transition hover:bg-slate-100 active:scale-90 dark:hover:bg-slate-800"
                   >
                     {emoji}
                   </button>
