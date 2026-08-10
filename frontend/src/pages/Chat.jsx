@@ -25,6 +25,7 @@ import {
   Paperclip,
   Pause,
   Play,
+  Plus,
   Search,
   Send,
   Smile,
@@ -1026,6 +1027,7 @@ function Chat() {
   const mediaRecorderRef = useRef(null);
   const imageInputRef = useRef(null);
   const fileInputRef = useRef(null);
+  const mobileToolsRef = useRef(null);
   const recordingStreamRef = useRef(null);
   const recordingCancelledRef = useRef(false);
   const audioChunksRef = useRef([]);
@@ -1110,6 +1112,34 @@ function Chat() {
   }, [editingMessageId]);
 
   const [showStickerPicker, setShowStickerPicker] = useState(false);
+  const [showMobileTools, setShowMobileTools] = useState(false);
+
+  useEffect(() => {
+    if (!showMobileTools) return undefined;
+
+    const handleClickOutside = (event) => {
+      if (
+        mobileToolsRef.current &&
+        !mobileToolsRef.current.contains(event.target)
+      ) {
+        setShowMobileTools(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowMobileTools(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showMobileTools]);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
@@ -1139,6 +1169,7 @@ function Chat() {
       setDeletingMessageId(null);
 
       setShowStickerPicker(false);
+      setShowMobileTools(false);
       setIsUploading(false);
       setUploadProgress(0);
       setIsRecording(false);
@@ -2809,22 +2840,22 @@ function Chat() {
               </div>
             </div>
 
-            <div className="flex w-full items-center gap-2 sm:w-auto">
-              {/* Members Count Badge */}
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+              {/* Members Count Badge (Users/Usage badge) */}
               <div
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 dark:bg-slate-900 dark:border-slate-800 px-2.5 py-1.5 text-[12px] font-semibold text-slate-700 dark:text-slate-300"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[12px] font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
                 title="Workspace members online count"
               >
-                <Users size={14} />
+                <Users size={14} className="shrink-0" />
                 <span>Members</span>
-                <span className="rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 px-1.5 py-0.5 text-[10px] font-bold">
+                <span className="rounded-full bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
                   {onlineUserIds.length}/{members.length}
                 </span>
               </div>
 
               {isSearchMode && (
-                <div className="flex items-center gap-1">
-                  <span className="min-w-[52px] text-center text-[12px] font-semibold tf-text-secondary">
+                <div className="flex shrink-0 items-center gap-1">
+                  <span className="min-w-[48px] text-center text-[11px] font-semibold tf-text-secondary">
                     {searchCounterLabel}
                   </span>
                   <button
@@ -2854,10 +2885,10 @@ function Chat() {
                 </div>
               )}
 
-              <div className="relative flex-1 sm:flex-none sm:w-64 lg:w-72">
+              <div className="relative min-w-0 flex-1 sm:w-56 sm:flex-none lg:w-64">
                 <Search
-                  size={15}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 z-10"
+                  size={14}
+                  className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                 />
                 <input
                   type="text"
@@ -2873,8 +2904,7 @@ function Chat() {
                   }}
                   placeholder="Search messages..."
                   aria-label="Search chat messages"
-                  style={{ paddingLeft: "2.5rem", paddingRight: "2.25rem" }}
-                  className="tf-field w-full text-[13px] rounded-xl border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 focus:bg-white dark:focus:bg-slate-900 transition-all"
+                  className="tf-field w-full rounded-xl border-slate-200/80 bg-slate-50 py-1.5 pl-9 pr-8 text-[12px] transition-all focus:bg-white dark:border-slate-800 dark:bg-slate-900/60 dark:focus:bg-slate-900 sm:text-[13px]"
                 />
                 {(searchTerm || searchFocused) && (
                   <button
@@ -2890,9 +2920,9 @@ function Chat() {
                         document.activeElement?.blur();
                       }
                     }}
-                    className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                   >
-                    <X size={14} />
+                    <X size={13} />
                   </button>
                 )}
               </div>
@@ -3427,8 +3457,8 @@ function Chat() {
               disabled={isUploading || isRecording}
             />
 
-            <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-colors focus-within:bg-slate-50/70 dark:bg-slate-900 dark:focus-within:bg-slate-900/80">
-              <div className="flex items-end p-1.5 sm:p-2">
+            <div className="relative flex flex-col rounded-2xl bg-white shadow-sm transition-colors focus-within:bg-slate-50/70 dark:bg-slate-900 dark:focus-within:bg-slate-900/80">
+              <div className="flex items-end p-2">
                 {isUploading ? (
                   <div className="min-w-0 flex-1 flex items-center gap-2.5 px-3 py-2 text-[13px] text-indigo-600 dark:text-indigo-400 font-semibold select-none">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
@@ -3456,7 +3486,7 @@ function Chat() {
                       <button
                         type="button"
                         onClick={stopVoiceRecording}
-                        className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-red-600 hover:bg-red-700 text-white transition-all active:scale-95 shadow-sm"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 hover:bg-red-700 text-white transition-all active:scale-95 shadow-sm"
                         title="Stop recording"
                       >
                         <Square size={16} fill="currentColor" />
@@ -3486,13 +3516,13 @@ function Chat() {
                         type="button"
                         onClick={sendRecordedVoiceNote}
                         disabled={isUploading}
-                        className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-all active:scale-95 shadow-sm disabled:opacity-50"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-all active:scale-95 shadow-sm disabled:opacity-50"
                         title="Send voice note"
                       >
                         {isUploading ? (
                           <Loader2 size={16} className="animate-spin" />
                         ) : (
-                          <Send size={16} className="ml-0.5" />
+                          <Send size={16} />
                         )}
                       </button>
                     </div>
@@ -3517,12 +3547,94 @@ function Chat() {
               </div>
 
               {!isRecording && !isUploading && !tempAudioBlob && (
-                <div className="flex items-center justify-between bg-slate-50/70 pl-2 pr-16 md:pr-2 py-1.5 dark:bg-slate-950/20">
-                  <div className="flex items-center gap-1">
+                <div className="relative flex items-center justify-between rounded-b-2xl bg-slate-50/70 px-2.5 py-2 dark:bg-slate-950/20">
+                  {/* Small/Tablet screen '+' button toggle (< 768px) */}
+                  <div ref={mobileToolsRef} className="flex items-center gap-1.5 md:hidden">
+                    <button
+                      type="button"
+                      onClick={() => setShowMobileTools((prev) => !prev)}
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-200 ${
+                        showMobileTools
+                          ? "rotate-45 bg-indigo-100 text-indigo-600 dark:bg-indigo-950/80 dark:text-indigo-400"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      }`}
+                      title="Attachment options"
+                      aria-label="Attachment options"
+                    >
+                      <Plus size={19} />
+                    </button>
+
+                    <AnimatePresence>
+                      {showMobileTools && (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.9, y: 8 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.9, y: 8 }}
+                          transition={easeOutFast}
+                          className="absolute bottom-full mb-2.5 left-2 z-50 flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowStickerPicker((prev) => !prev);
+                              setShowMobileTools(false);
+                            }}
+                            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                            title="Send sticker"
+                            aria-label="Send sticker"
+                          >
+                            <Smile size={18} />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              imageInputRef.current?.click();
+                              setShowMobileTools(false);
+                            }}
+                            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                            title="Attach picture"
+                            aria-label="Attach picture"
+                          >
+                            <Image size={18} />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              fileInputRef.current?.click();
+                              setShowMobileTools(false);
+                            }}
+                            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                            title="Attach document/file"
+                            aria-label="Attach document/file"
+                          >
+                            <Paperclip size={18} />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              startVoiceRecording();
+                              setShowMobileTools(false);
+                            }}
+                            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                            title="Record voice note"
+                            aria-label="Record voice note"
+                          >
+                            <Mic size={18} />
+                          </button>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Regular horizontal toolbar for desktop screens (>= 768px) */}
+                  <div className="hidden items-center gap-1 md:flex">
                     <button
                       type="button"
                       onClick={() => setShowStickerPicker((prev) => !prev)}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition dark:text-slate-400 dark:hover:bg-slate-800"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                       title="Send sticker"
                       aria-label="Send sticker"
                     >
@@ -3532,7 +3644,7 @@ function Chat() {
                     <button
                       type="button"
                       onClick={() => imageInputRef.current?.click()}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition dark:text-slate-400 dark:hover:bg-slate-800"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                       title="Attach picture"
                       aria-label="Attach picture"
                     >
@@ -3542,7 +3654,7 @@ function Chat() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition dark:text-slate-400 dark:hover:bg-slate-800"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                       title="Attach document/file"
                       aria-label="Attach document/file"
                     >
@@ -3552,7 +3664,7 @@ function Chat() {
                     <button
                       type="button"
                       onClick={startVoiceRecording}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition dark:text-slate-400 dark:hover:bg-slate-800"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                       title="Record voice note"
                       aria-label="Record voice note"
                     >
@@ -3560,17 +3672,18 @@ function Chat() {
                     </button>
                   </div>
 
+                  {/* Send button ("->") cleanly anchored on the far right */}
                   <button
                     type="submit"
                     disabled={!draft.trim() || sending}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white transition-all shadow-xs hover:shadow-md disabled:opacity-40 disabled:hover:bg-indigo-600 disabled:active:scale-100 disabled:cursor-not-allowed shrink-0"
+                    className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs transition-all hover:bg-indigo-700 hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-indigo-600 disabled:active:scale-100"
                     aria-label="Send message"
                     title={!connected ? "Chat connecting..." : "Send message"}
                   >
                     {sending ? (
                       <Loader2 size={16} className="animate-spin" />
                     ) : (
-                      <Send size={15} className="ml-0.5" />
+                      <Send size={15} />
                     )}
                   </button>
                 </div>
