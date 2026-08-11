@@ -2911,7 +2911,7 @@ function Chat() {
                   }}
                   placeholder="Search messages..."
                   aria-label="Search chat messages"
-                  className="tf-field w-full rounded-xl border-slate-200/80 bg-slate-50 py-1.5 pl-9 pr-8 text-[12px] transition-all focus:bg-white dark:border-slate-800 dark:bg-slate-900/60 dark:focus:bg-slate-900 sm:text-[13px]"
+                  className="tf-field tf-field-icon-start tf-field-icon-end w-full rounded-xl border-slate-200/80 bg-slate-50 py-1.5 text-[12px] transition-all focus:bg-white dark:border-slate-800 dark:bg-slate-900/60 dark:focus:bg-slate-900 sm:text-[13px]"
                 />
                 {(searchTerm || searchFocused) && (
                   <button
