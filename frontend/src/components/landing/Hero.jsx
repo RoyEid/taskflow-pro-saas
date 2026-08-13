@@ -3,7 +3,7 @@ import { ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import HeroScene from "./hero/HeroScene";
 import StatStrip from "./StatStrip";
 import useLandingCta from "./useLandingCta";
-import { primaryCta, secondaryCta, ctaPlaceholder } from "./ctaStyles";
+import { primaryCta, secondaryCta } from "./ctaStyles";
 
 const trustChips = [
   { icon: Zap, label: "Real-time sync" },
@@ -11,7 +11,7 @@ const trustChips = [
 ];
 
 function Hero() {
-  const { ready, primary, secondary } = useLandingCta();
+  const { primary, secondary } = useLandingCta();
 
   return (
     <section className="relative lp-container overflow-x-clip pb-8 pt-12 sm:pt-16 lg:pt-20">
@@ -29,43 +29,37 @@ function Hero() {
           </span>
         </div>
 
-        <h1 className="lp-display animate-fade-in-up stagger-1 mt-6 tf-text">
+        <h1 className="lp-display animate-fade-in-up mt-6 tf-text">
           Ship client work without the{" "}
           <span className="lp-accent-text">status meeting</span>.
         </h1>
 
-        <p className="lp-lead animate-fade-in-up stagger-2 mx-auto mt-5 w-full tf-text-secondary">
+        <p className="lp-lead animate-fade-in-up mx-auto mt-5 w-full tf-text-secondary">
           TaskFlow Pro puts your Kanban board, team chat, and client sign-off in
           a single workspace — so progress stays visible without anyone having
           to ask for an update.
         </p>
 
-        <div className="animate-fade-in-up stagger-3 mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          {!ready ? (
-            <span className={`${ctaPlaceholder} h-12 w-full sm:w-44`} aria-hidden="true" />
-          ) : (
-            <>
-              <Link to={primary.to} className={`${primaryCta} h-12 w-full sm:w-auto`}>
-                {primary.label}
-                <ArrowRight
-                  size={17}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5"
-                />
-              </Link>
+        <div className="animate-fade-in-up mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <Link to={primary.to} className={`${primaryCta} h-12 w-full sm:w-auto`}>
+            {primary.label}
+            <ArrowRight
+              size={17}
+              className="transition-transform duration-300 group-hover:translate-x-0.5"
+            />
+          </Link>
 
-              {secondary && (
-                <Link
-                  to={secondary.to}
-                  className={`${secondaryCta} h-12 w-full sm:w-auto`}
-                >
-                  {secondary.label}
-                </Link>
-              )}
-            </>
+          {secondary && (
+            <Link
+              to={secondary.to}
+              className={`${secondaryCta} h-12 w-full sm:w-auto`}
+            >
+              {secondary.label}
+            </Link>
           )}
         </div>
 
-        <ul className="animate-fade-in-up stagger-4 mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <ul className="animate-fade-in-up mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           {trustChips.map((chip) => {
             const Icon = chip.icon;
 
@@ -83,11 +77,11 @@ function Hero() {
       </div>
 
       {/* 3D workspace preview */}
-      <div className="animate-fade-in-up stagger-5 mt-12 sm:mt-16">
+      <div className="animate-fade-in-up mt-12 sm:mt-16">
         <HeroScene />
       </div>
 
-      <div className="animate-fade-in-up stagger-5 mx-auto mt-10 max-w-2xl border-t border-slate-200/70 pt-8 dark:border-slate-800/70 sm:mt-14">
+      <div className="animate-fade-in-up mx-auto mt-10 max-w-2xl border-t border-slate-200/70 pt-8 dark:border-slate-800/70 sm:mt-14">
         <StatStrip />
       </div>
     </section>

@@ -2,10 +2,10 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import useLandingCta from "./useLandingCta";
-import { primaryCta, secondaryCta, ctaPlaceholder } from "./ctaStyles";
+import { primaryCta, secondaryCta } from "./ctaStyles";
 
 function FinalCta() {
-  const { ready, primary, secondary } = useLandingCta();
+  const { primary, secondary } = useLandingCta();
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8 sm:pb-28">
@@ -33,27 +33,21 @@ function FinalCta() {
             </p>
 
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              {!ready ? (
-                <span className={`${ctaPlaceholder} h-12 w-full sm:w-48`} aria-hidden="true" />
-              ) : (
-                <>
-                  <Link to={primary.to} className={`${primaryCta} h-12 w-full sm:w-auto`}>
-                    {primary.label}
-                    <ArrowRight
-                      size={17}
-                      className="transition-transform duration-300 group-hover:translate-x-0.5"
-                    />
-                  </Link>
+              <Link to={primary.to} className={`${primaryCta} h-12 w-full sm:w-auto`}>
+                {primary.label}
+                <ArrowRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5"
+                />
+              </Link>
 
-                  {secondary && (
-                    <Link
-                      to={secondary.to}
-                      className={`${secondaryCta} h-12 w-full sm:w-auto`}
-                    >
-                      {secondary.label}
-                    </Link>
-                  )}
-                </>
+              {secondary && (
+                <Link
+                  to={secondary.to}
+                  className={`${secondaryCta} h-12 w-full sm:w-auto`}
+                >
+                  {secondary.label}
+                </Link>
               )}
             </div>
           </div>

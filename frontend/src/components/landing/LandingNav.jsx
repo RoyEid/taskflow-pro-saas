@@ -4,7 +4,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import BrandLogo from "../ui/BrandLogo";
 import useTheme from "../../context/useTheme";
 import useLandingCta from "./useLandingCta";
-import { primaryCta, ghostCta, ctaPlaceholder, iconButton } from "./ctaStyles";
+import { primaryCta, ghostCta, iconButton } from "./ctaStyles";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -14,12 +14,22 @@ const navLinks = [
 
 function LandingNav() {
   const { isDarkMode, toggleTheme } = useTheme();
-  const { ready, primary, secondary } = useLandingCta();
+  const { primary, secondary } = useLandingCta();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 8);
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 8);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -86,25 +96,17 @@ function LandingNav() {
             {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* Responsive visibility lives on wrappers: the CTA class strings
-              already set `display`, so combining them with `hidden` would
-              leave two display utilities fighting over stylesheet order. */}
+          {/* Responsive visibility lives on wrappers */}
           <div className="hidden items-center gap-2 sm:flex">
-            {!ready ? (
-              <span className={`${ctaPlaceholder} h-10 w-28`} aria-hidden="true" />
-            ) : (
-              <>
-                {secondary && (
-                  <Link to={secondary.to} className={`${ghostCta} h-10`}>
-                    {secondary.label}
-                  </Link>
-                )}
-
-                <Link to={primary.to} className={`${primaryCta} h-10`}>
-                  {primary.label}
-                </Link>
-              </>
+            {secondary && (
+              <Link to={secondary.to} className={`${ghostCta} h-10`}>
+                {secondary.label}
+              </Link>
             )}
+
+            <Link to={primary.to} className={`${primaryCta} h-10`}>
+              {primary.label}
+            </Link>
           </div>
 
           <div className="lg:hidden">
@@ -140,27 +142,25 @@ function LandingNav() {
             </a>
           ))}
 
-          {ready && (
-            <div className="mt-2 flex flex-col gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-800/80 sm:hidden">
-              {secondary && (
-                <Link
-                  to={secondary.to}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="touch-target flex h-11 items-center justify-center rounded-xl border border-slate-300/80 text-[14px] font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
-                >
-                  {secondary.label}
-                </Link>
-              )}
-
+          <div className="mt-2 flex flex-col gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-800/80 sm:hidden">
+            {secondary && (
               <Link
-                to={primary.to}
+                to={secondary.to}
                 onClick={() => setIsMenuOpen(false)}
-                className={`${primaryCta} h-11 w-full`}
+                className="touch-target flex h-11 items-center justify-center rounded-xl border border-slate-300/80 text-[14px] font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
               >
-                {primary.label}
+                {secondary.label}
               </Link>
-            </div>
-          )}
+            )}
+
+            <Link
+              to={primary.to}
+              onClick={() => setIsMenuOpen(false)}
+              className={`${primaryCta} h-11 w-full`}
+            >
+              {primary.label}
+            </Link>
+          </div>
         </div>
       </div>
     </header>

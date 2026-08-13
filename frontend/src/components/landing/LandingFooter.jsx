@@ -9,7 +9,7 @@ const productLinks = [
 ];
 
 function LandingFooter() {
-  const { ready, primary, secondary } = useLandingCta();
+  const { primary, secondary } = useLandingCta();
   const year = new Date().getFullYear();
 
   return (
@@ -61,28 +61,24 @@ function LandingFooter() {
               </h2>
 
               <ul className="mt-4 flex flex-col gap-2.5">
-                {ready && (
-                  <>
-                    <li>
-                      <Link
-                        to={primary.to}
-                        className="text-[13.5px] text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                      >
-                        {primary.label}
-                      </Link>
-                    </li>
+                <li>
+                  <Link
+                    to={primary.to}
+                    className="text-[13.5px] text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                  >
+                    {primary.label}
+                  </Link>
+                </li>
 
-                    {secondary && (
-                      <li>
-                        <Link
-                          to={secondary.to}
-                          className="text-[13.5px] text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                        >
-                          {secondary.label}
-                        </Link>
-                      </li>
-                    )}
-                  </>
+                {secondary && (
+                  <li>
+                    <Link
+                      to={secondary.to}
+                      className="text-[13.5px] text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                    >
+                      {secondary.label}
+                    </Link>
+                  </li>
                 )}
               </ul>
             </nav>

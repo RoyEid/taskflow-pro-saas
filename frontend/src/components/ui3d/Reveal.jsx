@@ -9,10 +9,10 @@ import { easeOut } from "./motionTokens";
 function Reveal({
   children,
   delay = 0,
-  y = 22,
+  y = 16,
   as = "div",
   className = "",
-  amount = 0.2,
+  amount = 0.05,
   ...rest
 }) {
   const Component = motion[as] || motion.div;
@@ -22,7 +22,7 @@ function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
-      transition={{ ...easeOut, delay: delay / 1000 }}
+      transition={{ ...easeOut, duration: 0.3, delay: delay / 1000 }}
       className={className}
       {...rest}
     >
