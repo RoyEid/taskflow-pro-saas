@@ -19,7 +19,12 @@ function ChatSocketProvider({ children }) {
   const userId = user?._id || user?.id;
   const workspaceId = workspace?._id || workspace?.id;
 
-  const [socket, setSocket] = useState(null);
+  // One socket for each signed-in user. The effect below connects it.
+  const socket = useMemo(
+    () => (userId ? createChatSocket() : null),
+    [userId],
+  );
+
   const [connected, setConnected] = useState(false);
   const [unreadCounts, setUnreadCounts] = useState({});
 
@@ -51,17 +56,7 @@ function ChatSocketProvider({ children }) {
    * only by the Chat page itself.
    */
   useEffect(() => {
-    if (!userId) {
-      setSocket((currentSocket) => {
-        currentSocket?.disconnect();
-        return null;
-      });
-      setConnected(false);
-      setUnreadCounts({});
-      return undefined;
-    }
-
-    const currentSocket = createChatSocket();
+    if (!socket) return undefined;
 
     const handleConnect = () => {
       setConnected(true);
@@ -109,29 +104,27 @@ function ChatSocketProvider({ children }) {
       );
     };
 
-    currentSocket.on("connect", handleConnect);
-    currentSocket.on("disconnect", handleDisconnect);
-    currentSocket.on("chatUnreadCount", handleUnreadCount);
-    currentSocket.on("workspaceDeleted", handleWorkspaceDeleted);
-    currentSocket.on("connect_error", handleConnectError);
+    socket.on("connect", handleConnect);
+    socket.on("disconnect", handleDisconnect);
+    socket.on("chatUnreadCount", handleUnreadCount);
+    socket.on("workspaceDeleted", handleWorkspaceDeleted);
+    socket.on("connect_error", handleConnectError);
 
-    setSocket(currentSocket);
-    currentSocket.connect();
+    socket.connect();
 
     return () => {
-      currentSocket.off("connect", handleConnect);
-      currentSocket.off("disconnect", handleDisconnect);
-      currentSocket.off("chatUnreadCount", handleUnreadCount);
-      currentSocket.off("workspaceDeleted", handleWorkspaceDeleted);
-      currentSocket.off("connect_error", handleConnectError);
-      currentSocket.disconnect();
+      socket.off("connect", handleConnect);
+      socket.off("disconnect", handleDisconnect);
+      socket.off("chatUnreadCount", handleUnreadCount);
+      socket.off("workspaceDeleted", handleWorkspaceDeleted);
+      socket.off("connect_error", handleConnectError);
+      socket.disconnect();
 
-      setSocket((activeSocket) =>
-        activeSocket === currentSocket ? null : activeSocket,
-      );
       setConnected(false);
+      // The next user must not see the counters of this one.
+      setUnreadCounts({});
     };
-  }, [userId, setUnreadCount]);
+  }, [socket, setUnreadCount]);
 
   /*
    * Load the stored count for the currently selected workspace. This request

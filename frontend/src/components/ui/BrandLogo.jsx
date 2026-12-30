@@ -24,7 +24,7 @@ export default function BrandLogo({ size = "md", className = "" }) {
           width="64"
           height="64"
           decoding="async"
-          fetchpriority="high"
+          fetchPriority="high"
           className="h-full w-full object-contain"
           draggable={false}
           onError={() => setError(true)}
