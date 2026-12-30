@@ -15,6 +15,7 @@ import {
 } from "../controllers/auth.controller.js";
 import protect from "../middleware/auth.middleware.js";
 import validate from "../middleware/validate.middleware.js";
+import { emailCodeLimiter, signInLimiter } from "../middleware/rateLimiter.middleware.js";
 import {
     loginValidator,
     registerValidator,
@@ -23,7 +24,7 @@ import {
 const router = express.Router();
 
 router.post("/register", registerValidator, validate, registerUser);
-router.post("/login", loginValidator, validate, loginUser);
+router.post("/login", loginValidator, validate, signInLimiter, loginUser);
 
 // OAuth Routes
 router.get(
@@ -72,10 +73,10 @@ router.get(
     oauthSuccess
 );
 
-router.post("/resend-verification", resendVerificationCode);
-router.post("/verify-email", verifyEmail);
-router.post("/forgot-password", forgotPassword);
-router.post("/reset-password", resetPassword);
+router.post("/resend-verification", emailCodeLimiter, resendVerificationCode);
+router.post("/verify-email", signInLimiter, verifyEmail);
+router.post("/forgot-password", emailCodeLimiter, forgotPassword);
+router.post("/reset-password", signInLimiter, resetPassword);
 router.get("/me", protect, getCurrentUser);
 router.patch("/profile", protect, updateProfile);
 router.patch("/change-password", protect, changePassword);
