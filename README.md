@@ -422,6 +422,7 @@ curl -X PATCH "http://localhost:5000/api/workspaces/$WS/projects/$PROJECT/tasks/
 - Passwords, verification codes and reset codes are stored as bcrypt hashes. The codes expire after 15 minutes.
 - Invitation links use 32 random bytes. The database keeps only their SHA-256 hash.
 - Every workspace route reads the role from the database. The role is not taken from the token.
+- Sign-in, verification codes and reset codes allow 10 wrong attempts in 15 minutes for each email address.
 - Uploads are limited to 10 MB and to a list of file types.
 - Secrets stay in `.env` files that Git ignores.
 
@@ -441,10 +442,9 @@ production build.
 
 ## Limitations and next steps
 
-- [ ] Client approval: the landing page already describes it, but the app does not have it yet
+- [ ] Client approval for finished tasks
 - [ ] Automated tests for the role rules and the chat
 - [ ] Drag and drop on the board. Today the status is changed from a menu.
-- [ ] Rate limits for sign-in and sign-up
 - [ ] File storage outside the database for large files
 
 ## Contributing
