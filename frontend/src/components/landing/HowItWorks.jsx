@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Building2, UserPlus, ClipboardList, Gauge, BadgeCheck } from "lucide-react";
+import { Building2, UserPlus, ClipboardList, Gauge, FileText } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -17,17 +17,17 @@ const steps = [
   {
     icon: UserPlus,
     title: "Invite your team",
-    summary: "Send signed invite links with a role attached.",
+    summary: "Send invite links with a role attached.",
     detail:
-      "Invitations carry an expiring token and a role. Members get the board and chat; clients get the approvals and progress view only.",
-    highlight: "4 members · 1 client invited",
+      "Invitations carry an expiring token and a role. Admins manage clients and projects; members work on the board and in the chat.",
+    highlight: "4 members invited",
   },
   {
     icon: ClipboardList,
     title: "Assign tasks",
     summary: "Break the work down and give it an owner.",
     detail:
-      "Add tasks to the board, set priority and due dates, attach the brief, and assign someone. Assignment notifies them straight away.",
+      "Add tasks to the board, set priority and due dates, and assign someone. Assignment notifies them straight away.",
     highlight: "18 tasks · 6 assignees",
   },
   {
@@ -35,16 +35,16 @@ const steps = [
     title: "Track progress",
     summary: "Watch it move without chasing anyone.",
     detail:
-      "Cards move across columns in real time and the sprint bar updates with them. Analytics roll the same data into completion rates.",
-    highlight: "Sprint 14 · 72% complete",
+      "Every status change shows on the board and in the activity log. The dashboard rolls the same data into totals and a chart.",
+    highlight: "Northwind Redesign · 72% complete",
   },
   {
-    icon: BadgeCheck,
-    title: "Get client approval",
-    summary: "Close the loop where the work lives.",
+    icon: FileText,
+    title: "Send the report",
+    summary: "Give the client a clear PDF.",
     detail:
-      "Send a task for sign-off. The client approves or comments in their portal, and the decision stays attached to the task with a timestamp.",
-    highlight: "Homepage motion pass · approved",
+      "Export the dashboard as a formatted PDF report and send it to your client. It has the totals, the task trend, the recent projects, and the activity.",
+    highlight: "Northwind report · exported",
   },
 ];
 
@@ -61,7 +61,7 @@ function HowItWorks() {
     >
       <SectionHeading
         eyebrow="How it works"
-        title="From kickoff to sign-off"
+        title="From kickoff to report"
         description="Five steps, in the order they actually happen. Pick one to see what it looks like."
       />
 

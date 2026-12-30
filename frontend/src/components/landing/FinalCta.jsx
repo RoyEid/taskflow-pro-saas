@@ -28,8 +28,8 @@ function FinalCta() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-[15.5px] leading-relaxed tf-text-secondary">
-              Create a workspace, invite your team, and send your first task for
-              client approval — all in a few minutes.
+              Create a workspace, invite your team, and assign your first task —
+              all in a few minutes.
             </p>
 
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">

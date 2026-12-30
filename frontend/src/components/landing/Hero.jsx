@@ -6,7 +6,7 @@ import useLandingCta from "./useLandingCta";
 import { primaryCta, secondaryCta } from "./ctaStyles";
 
 const trustChips = [
-  { icon: Zap, label: "Real-time sync" },
+  { icon: Zap, label: "Real-time chat" },
   { icon: ShieldCheck, label: "Verified sign-in" },
 ];
 
@@ -25,7 +25,7 @@ function Hero() {
         <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/70 px-3.5 py-1.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/70">
           <span className="lp-breathe h-1.5 w-1.5 rounded-full bg-amber-500" />
           <span className="text-[12px] font-semibold tf-text-secondary">
-            Projects, chat, and client approvals in one place
+            Projects, tasks, and team chat in one place
           </span>
         </div>
 
@@ -35,9 +35,9 @@ function Hero() {
         </h1>
 
         <p className="lp-lead animate-fade-in-up mx-auto mt-5 w-full tf-text-secondary">
-          TaskFlow Pro puts your Kanban board, team chat, and client sign-off in
-          a single workspace — so progress stays visible without anyone having
-          to ask for an update.
+          TaskFlow Pro puts your clients, Kanban board, and team chat in a
+          single workspace — so progress stays visible without anyone having to
+          ask for an update.
         </p>
 
         <div className="animate-fade-in-up mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">

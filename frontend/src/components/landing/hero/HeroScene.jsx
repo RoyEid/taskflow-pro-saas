@@ -1,6 +1,6 @@
 import BoardPanel from "./BoardPanel";
 import AnalyticsCard from "./AnalyticsCard";
-import ApprovalCard from "./ApprovalCard";
+import ChatCard from "./ChatCard";
 import NotificationToast from "./NotificationToast";
 import useTilt from "../useTilt";
 
@@ -19,7 +19,7 @@ function HeroScene() {
       ref={areaRef}
       className="lp-scene-frame relative w-full"
       role="img"
-      aria-label="A TaskFlow Pro workspace: a Kanban board for the Northwind Redesign project with tasks in To do, In progress and Review, alongside a completed-tasks chart, a client approval request, and a live notification."
+      aria-label="A TaskFlow Pro workspace: a Kanban board for the Northwind Redesign project with tasks in To do, In progress and Review, alongside a completed-tasks chart, a team chat, and a live notification."
     >
       {/* Ambient glow behind the scene */}
       <div
@@ -49,14 +49,14 @@ function HeroScene() {
             </div>
           </div>
 
-          {/* Client approval, furthest forward, landing over the sparse
+          {/* Team chat, furthest forward, landing over the sparse
               Review column rather than across any label */}
           <div
             className="lp-layer absolute"
             style={{ left: 590, top: 322, width: 322, transform: "translateZ(115px)" }}
           >
             <div className="lp-float-c">
-              <ApprovalCard />
+              <ChatCard />
             </div>
           </div>
 

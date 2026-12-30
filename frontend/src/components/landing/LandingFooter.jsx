@@ -25,7 +25,7 @@ function LandingFooter() {
             </div>
 
             <p className="mt-3.5 text-[13.5px] leading-relaxed tf-text-muted">
-              Project management and a client portal in one workspace.
+              Project management and team chat in one workspace.
             </p>
           </div>
 

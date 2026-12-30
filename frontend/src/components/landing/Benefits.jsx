@@ -13,7 +13,7 @@ const benefits = [
     icon: Rocket,
     title: "Faster delivery",
     description:
-      "Blockers surface on the board instead of in a weekly call, and approvals stop waiting on someone to chase them.",
+      "Blockers surface on the board instead of in a weekly call, and everyone sees what comes next.",
   },
   {
     icon: Target,
@@ -25,7 +25,7 @@ const benefits = [
     icon: MessageSquare,
     title: "Centralized collaboration",
     description:
-      "Team chat and client sign-off run through the same workspace, so context never has to be reconstructed.",
+      "Tasks and team chat live in the same workspace, so context never has to be reconstructed.",
   },
 ];
 

@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Avatar from "./hero/Avatar";
 import AnalyticsCard from "./hero/AnalyticsCard";
-import ApprovalCard from "./hero/ApprovalCard";
+import ChatCard from "./hero/ChatCard";
 import NotificationToast from "./hero/NotificationToast";
 
 const projects = [
@@ -81,7 +81,7 @@ function TeamCard() {
           Workspace team
         </h3>
         <p className="mt-1 text-[12.5px] leading-relaxed tf-text-muted">
-          Members, admins, and one client with portal access.
+          One owner, admins, and members in one workspace.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ function ProductPreview() {
       <SectionHeading
         eyebrow="Inside the workspace"
         title="One screen, the whole engagement"
-        description="Progress, people, analytics, and the client's decision — without switching tools to find any of it."
+        description="Progress, people, analytics, and the team chat — without switching tools to find any of it."
       />
 
       <Reveal className="relative mt-14 sm:mt-16">
@@ -129,7 +129,7 @@ function ProductPreview() {
             </div>
 
             <div className="md:col-span-3 lg:col-span-2">
-              <ApprovalCard />
+              <ChatCard />
             </div>
 
             <div className="md:col-span-3 lg:col-span-4">

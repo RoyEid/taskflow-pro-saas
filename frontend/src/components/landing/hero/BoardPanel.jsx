@@ -6,7 +6,7 @@ const columns = [
     name: "To do",
     tone: "bg-slate-400",
     tasks: [
-      { title: "Audit checkout funnel", priority: "High", assignee: "Rana Haddad", meta: "3 files" },
+      { title: "Audit checkout funnel", priority: "High", assignee: "Rana Haddad", meta: "3 notes" },
       { title: "Collect brand assets", priority: "Low", assignee: "Omar Nasser", meta: "Fri" },
     ],
   },
@@ -25,7 +25,7 @@ const columns = [
     ],
   },
   {
-    // Deliberately light: the floating approval card lands over this
+    // Deliberately light: the floating chat card lands over this
     // column's empty lower half, so nothing readable sits beneath it.
     name: "Review",
     tone: "bg-emerald-500",
@@ -77,7 +77,7 @@ function BoardPanel() {
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between">
             <span className="text-[11px] font-semibold tf-text-muted">
-              Sprint 14 progress
+              Project progress
             </span>
             <span className="lp-tabular text-[11.5px] font-bold tf-text">
               72%

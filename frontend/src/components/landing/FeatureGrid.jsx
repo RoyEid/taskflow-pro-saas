@@ -2,7 +2,7 @@ import {
   SquareKanban,
   MessageSquare,
   ShieldCheck,
-  BadgeCheck,
+  Building2,
   BarChart3,
   Paperclip,
   Bell,
@@ -16,25 +16,25 @@ const features = [
     icon: SquareKanban,
     title: "Kanban boards",
     description:
-      "Drag work across columns, set priorities and due dates, and see where a project actually stands.",
+      "Move work through five columns, set priorities and due dates, and see where a project actually stands.",
   },
   {
     icon: MessageSquare,
     title: "Team collaboration",
     description:
-      "Workspace chat runs over WebSockets, so discussion happens next to the task instead of in another tab.",
+      "Workspace chat runs over WebSockets, so discussion happens next to the board instead of in another app.",
   },
   {
     icon: ShieldCheck,
     title: "Roles and permissions",
     description:
-      "Owner, Admin, Member, and Client each see exactly what they should — nothing more.",
+      "Owner, Admin, and Member each have their own rights, checked on every request.",
   },
   {
-    icon: BadgeCheck,
-    title: "Client approvals",
+    icon: Building2,
+    title: "Clients and projects",
     description:
-      "Send work for sign-off and keep the decision, the date, and the comments attached to the task.",
+      "Keep every client with its projects, their status, due date, and progress in one place.",
   },
   {
     icon: BarChart3,
@@ -44,9 +44,9 @@ const features = [
   },
   {
     icon: Paperclip,
-    title: "File attachments",
+    title: "Files and voice messages",
     description:
-      "Keep briefs, mockups, and deliverables on the task they belong to instead of in an email thread.",
+      "Share briefs, mockups, and voice messages in the team chat instead of in an email thread.",
   },
   {
     icon: Bell,

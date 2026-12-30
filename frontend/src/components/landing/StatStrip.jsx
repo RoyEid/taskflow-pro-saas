@@ -4,7 +4,7 @@ import useCountUp from "../../hooks/useCountUp";
    is verifiable in the app itself. Swap in real usage metrics when there
    are some to show. */
 const stats = [
-  { value: 4, suffix: "", label: "Workspace roles" },
+  { value: 3, suffix: "", label: "Workspace roles" },
   { value: 6, suffix: "", label: "Built-in modules" },
   { value: 2, suffix: "", label: "OAuth providers" },
 ];
